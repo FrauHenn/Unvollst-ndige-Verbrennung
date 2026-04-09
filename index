@@ -3,26 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <title>Unvollständige Verbrennung – Übung</title>
+
   <style>
-    body { font-family: Arial; background:#f5f5f5; padding:20px; }
-    .box { background:white; padding:15px; margin:10px 0; border-radius:10px; }
-    button { padding:10px; margin:5px; }
-    input { padding:8px; width:100%; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+
+    .box {
+      background: #e0e0e0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+
+    #result {
+      font-weight: bold;
+    }
   </style>
 </head>
+
 <body>
 
 <h2>a) Wortgleichung</h2>
 <div class="box" id="wordEq"></div>
 
-<h2>b) Modellgleichung (textuell)</h2>
+<h2>b) Modellgleichung</h2>
 <div class="box">
-  <input id="modelInput" placeholder="z.B. CH4 + O2 -> CO2 + H2O">
+  <input id="modelInput" placeholder="z.B. CH4 + O2 → CO + H2O">
 </div>
 
 <h2>c) Formelgleichung</h2>
 <div class="box">
-  <input id="formulaInput" placeholder="z.B. 2 CH4 + 3 O2 -> 2 CO + 4 H2O">
+  <input id="formulaInput" placeholder="z.B. 2 CH4 + 3 O2 → 2 CO + 4 H2O">
 </div>
 
 <button onclick="checkSolution()">Überprüfen</button>
@@ -32,41 +63,43 @@
 
 <script>
 const alkanes = [
-  {name:"Methan", formula:"CH4"},
-  {name:"Ethan", formula:"C2H6"},
-  {name:"Propan", formula:"C3H8"},
-  {name:"Butan", formula:"C4H10"},
-  {name:"Pentan", formula:"C5H12"}
+  { name: "Methan", formula: "CH4" },
+  { name: "Ethan", formula: "C2H6" },
+  { name: "Propan", formula: "C3H8" },
+  { name: "Butan", formula: "C4H10" },
+  { name: "Pentan", formula: "C5H12" }
 ];
 
 let current;
 
-function newTask(){
-  const alkane = alkanes[Math.floor(Math.random()*alkanes.length)];
+// Neue Aufgabe erzeugen
+function newTask() {
+  const alkane = alkanes[Math.floor(Math.random() * alkanes.length)];
   current = alkane;
 
   document.getElementById("wordEq").innerText =
-    alkane.name + " + Sauerstoff → Kohlenstoffdioxid / Kohlenstoffmonoxid / Kohlenstoff + Wasser";
+    alkane.name +
+    " + Sauerstoff → Kohlenstoffdioxid + Wasser + Kohlenstoffmonoxid + Kohlenstoff (unvollständig)";
 
-  document.getElementById("result").innerText = "";
   document.getElementById("modelInput").value = "";
   document.getElementById("formulaInput").value = "";
+  document.getElementById("result").innerText = "";
 }
 
-function checkSolution(){
-  const model = document.getElementById("modelInput").value;
-  const formula = document.getElementById("formulaInput").value;
+// Einfache Überprüfung
+function checkSolution() {
+  const model = document.getElementById("modelInput").value.trim();
+  const formula = document.getElementById("formulaInput").value.trim();
 
-  if(model === "" || formula === ""){
-    document.getElementById("result").innerText = "Bitte alles ausfüllen.";
+  if (model === "" || formula === "") {
+    document.getElementById("result").innerText = "⚠️ Bitte beide Felder ausfüllen!";
     return;
   }
 
-  // einfache Rückmeldung (offene Lösung)
   document.getElementById("result").innerText =
-    "Es gibt mehrere richtige Lösungen! Prüfe: \n" +
-    "- Stimmen die Atome links/rechts überein?\n" +
-    "- Ist es unvollständige Verbrennung (CO oder C möglich)?";
+    "✔️ Denke daran: Es gibt mehrere richtige Lösungen!\n" +
+    "→ Stimmen die Atomzahlen links und rechts?\n" +
+    "→ Ist es eine unvollständige Verbrennung (CO oder C enthalten)?";
 }
 
 // Start
